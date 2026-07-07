@@ -29,7 +29,35 @@ Usuario: fortitude
 Senha: Fortitude@2026
 ```
 
-Para alterar, edite o bloco `authConfig` no arquivo `src/app.js`.
+Para alterar, edite o arquivo `src/config.js`.
+
+## Configuracao para o dono do sistema
+
+O arquivo que o dono precisa alterar e:
+
+```text
+src/config.js
+```
+
+Exemplo:
+
+```js
+window.FORTITUDE_CONFIG = {
+  appName: "Conferencia de coparticipacao",
+  companyName: "Fortitude",
+  loginUser: "fortitude",
+  loginPassword: "Fortitude@2026"
+};
+```
+
+Para trocar login e senha, altere somente:
+
+```js
+loginUser: "novo_usuario",
+loginPassword: "nova_senha"
+```
+
+Depois salve, faca commit e envie para o GitHub. A Vercel publica automaticamente a nova versao.
 
 Tambem e possivel servir a pasta com qualquer servidor estatico, por exemplo:
 

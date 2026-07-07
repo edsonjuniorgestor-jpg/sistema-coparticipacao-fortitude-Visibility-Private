@@ -1,8 +1,16 @@
 "use strict";
 
+const appConfig = {
+  appName: "Conferencia de coparticipacao",
+  companyName: "Fortitude",
+  loginUser: "fortitude",
+  loginPassword: "Fortitude@2026",
+  ...(window.FORTITUDE_CONFIG || {})
+};
+
 const authConfig = {
-  user: "fortitude",
-  password: "Fortitude@2026",
+  user: appConfig.loginUser,
+  password: appConfig.loginPassword,
   storageKey: "fortitudeCoparticipacaoAuth"
 };
 
@@ -101,6 +109,8 @@ const els = {
   visibleCount: document.getElementById("visibleCount")
 };
 
+applyBrandConfig();
+
 els.fileInput.addEventListener("change", handleFile);
 els.sampleButton.addEventListener("click", () => processText(sampleText, "exemplo-coparticipacao.txt"));
 els.searchInput.addEventListener("input", render);
@@ -122,6 +132,18 @@ function handleFile(event) {
     render();
   };
   reader.readAsText(file, "windows-1252");
+}
+
+function applyBrandConfig() {
+  document.title = appConfig.appName;
+
+  document.querySelectorAll("[data-company-name]").forEach((element) => {
+    element.textContent = appConfig.companyName;
+  });
+
+  document.querySelectorAll("[data-app-name]").forEach((element) => {
+    element.textContent = appConfig.appName;
+  });
 }
 
 function initAuth() {
